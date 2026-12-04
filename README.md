@@ -63,7 +63,7 @@ All other parameters and exogenous variables are identical across runs.
 
 1. **Figure 1 – time paths.** Four panels: output gap, inflation, nominal rate (with i\* to show periods at the ZLB), real rate. Period on the x-axis, one line per run.
 2. **Figure 2 – DAD–DAS path.** Output on the x-axis, inflation on the y-axis; each period's equilibrium connected in order, for the short and long scenarios.
-3. **Table – run summary.** Cumulative output loss, lowest output gap, lowest inflation, periods at the ZLB, whether inflation falls below −ρ, and periods until output and inflation return to within 0.1 of steady state.
+3. **Table – run summary.** Cumulative output loss, lowest output gap, lowest inflation, periods at the ZLB, whether inflation falls below −ρ, and periods until output and inflation return to and stay within 0.1 of steady state.
 
 ## Tools
 
