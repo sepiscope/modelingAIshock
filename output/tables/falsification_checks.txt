@@ -1,0 +1,5 @@
+[AGREES] Long shock: larger cumulative output loss and lower inflation trough than short -- loss 11830.95 vs 6.02; trough -2955.74 vs 0.49
+[AGREES] Short shock: output above natural level right after the shock (pi > -rho) -- period 3: gap 0.46, pi 0.61
+[AGREES] Long shock: at the ZLB after the shock, recovery iff pi > -rho -- 25 post-shock ZLB periods checked
+[AGREES] Long, rho = 2.0: at the ZLB after the shock, recovery iff pi > -rho -- 25 post-shock ZLB periods checked
+[AGREES] Long, no ZLB: output above natural level right after the shock (pi > -rho) -- period 6: gap 0.99, pi -0.98

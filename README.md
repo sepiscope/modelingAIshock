@@ -2,9 +2,7 @@
 
 **An AI investment shock in a dynamic AD–AS model with a zero lower bound**
 
-Sam Episcope · Honors Macroeconomics (ECON 2204), Fall 2026 · Final Project, Part 1
-
-> **Status: proposal stage.** This repository states the plan. The model will be built only after the proposal is approved.
+Sam Episcope · Honors Macroeconomics (ECON 2204), Fall 2026 · Final Project
 
 ## Policy question
 
@@ -39,21 +37,21 @@ The model solves each period for output Y, inflation π, the real rate r, the no
 | φ (Phillips curve slope) | 0.25 | Mankiw Ch. 17 baseline simulation |
 | θπ (Taylor weight on inflation) | 0.5 | Taylor rule textbook convention |
 | θY (Taylor weight on output gap) | 0.5 | Taylor rule textbook convention |
-| ρ (natural real interest rate) | 1.2 | FOMC longer-run fed funds median (FRED: FEDTARMDLR) minus the 2% target |
+| ρ (natural real interest rate) | 1.4 | FOMC longer-run fed funds median (FRED: FEDTARMDLR, 3.4 as of the Dec. 9, 2026 update) minus the 2% target. Was 1.2 in the proposal. |
 | π\* (inflation target) | 2 | Federal Reserve target |
 | Ȳ (natural output) | 100 | Textbook convention |
 | υ (supply shock) | 0 | No supply shock in this study |
 | ε (demand shock) | −4.9 | −3.9 reproduces the CBO output gap of −2.4% (2003 Q1) through the impact formula Y − Ȳ = ε / 1.625; one point larger to reflect AI-linked credit exposure (Fed Financial Stability Report, Nov. 2026) |
 
-**Initial conditions:** long-run equilibrium in period −1: Y = 100, π = 2, i = 3.2, r = 1.2. The shock begins in period 0. Horizon: 30 periods.
+**Initial conditions:** long-run equilibrium in period 0: Y = 100, π = 2, i = 3.4, r = 1.4. The shock begins in period 1. Periods 1–30 are simulated.
 
 ## Scenarios
 
 | Run | What changes |
 |---|---|
 | Baseline | ε = 0 in every period |
-| Short shock | ε = −4.9 in periods 0–1 |
-| Long shock | ε = −4.9 in periods 0–4 |
+| Short shock | ε = −4.9 in periods 1–2 (length of the dot-com investment decline) |
+| Long shock | ε = −4.9 in periods 1–5 (Mankiw's experiment) |
 | Sensitivity: ρ = 2.0 | Long shock with Mankiw's textbook ρ |
 | Sensitivity: no ZLB | Long shock with iₜ = i\*ₜ (rate may go negative) |
 
@@ -63,13 +61,9 @@ All other parameters and exogenous variables are identical across runs.
 
 1. **Figure 1 – time paths.** Four panels: output gap, inflation, nominal rate (with i\* to show periods at the ZLB), real rate. Period on the x-axis, one line per run.
 2. **Figure 2 – DAD–DAS path.** Output on the x-axis, inflation on the y-axis; each period's equilibrium connected in order, for the short and long scenarios.
-3. **Table – run summary.** Cumulative output loss, lowest output gap, lowest inflation, periods at the ZLB, whether inflation falls below −ρ, and periods until output and inflation return to and stay within 0.1 of steady state.
+3. **Table – run summary.** Cumulative output loss (sum of negative output gaps), lowest output gap, lowest inflation, periods at the ZLB, whether inflation falls below −ρ, and periods until output and inflation return to and stay within 0.1 of steady state.
 
-## Tools
-
-Python 3.12 with NumPy, pandas, Matplotlib, and pytest. Built with Claude Code; see the AI Use Note in the proposal.
-
-## Planned layout
+## Files
 
 ```
 modelingAIshock/
@@ -77,20 +71,39 @@ modelingAIshock/
 ├── requirements.txt
 ├── run_all.py           # regenerates every figure and table
 ├── src/
-│   ├── params.py        # all parameters with sources
-│   ├── model.py         # one-period solver and simulation
-│   ├── scenarios.py     # baseline, short, long, sensitivity runs
+│   ├── params.py        # all parameters with sources (Table 1)
+│   ├── model.py         # one-period solver (both regimes) and simulation
+│   ├── scenarios.py     # baseline, short, long, and sensitivity runs
+│   ├── analysis.py      # run-summary table and falsification checks
 │   └── plots.py         # Figures 1 and 2
-├── tests/               # steady-state, impact-formula, and ZLB checks
-├── output/
-│   ├── figures/
-│   └── tables/
-└── docs/                # proposal and AI use note
+├── tests/test_model.py  # checks every period against all six equations
+└── output/
+    ├── figures/         # fig1_time_paths(.png, _full_scale.png), fig2_dad_das_path.png
+    └── tables/          # summary.csv, falsification_checks.txt, one path_*.csv per run
 ```
 
-## Reproducing (once built)
+## How the model is solved
+
+Each period, inflation and output are determined together. The solver first uses the Taylor-rule DAD curve with DAS. If the prescribed rate i\* comes out negative, it re-solves with the ZLB DAD curve (i = 0). Because αφ < 1, exactly one of the two cases holds, so each period has a unique equilibrium.
+
+## Reproducing
+
+Python 3.12 or later.
 
 ```bash
 pip install -r requirements.txt
+```
+
+```bash
 python run_all.py
 ```
+
+```bash
+python -m pytest
+```
+
+To try a different parameter, change its value in `src/params.py` and rerun `python run_all.py`.
+
+## Tools
+
+Python with NumPy, pandas, Matplotlib, and pytest. Built with Claude Code; see the AI Use Note in the proposal.
