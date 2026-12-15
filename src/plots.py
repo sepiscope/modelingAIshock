@@ -16,19 +16,8 @@ STYLES = {"Baseline": ":", "Long, rho = 2.0": "--", "Long, no ZLB": "-."}
 
 
 def legend_label(name: str) -> str:
-    """Run name as shown in a legend, with Greek letters and true minus signs."""
-    return (name.replace("rho", r"$\rho$").replace("eps", r"$\varepsilon$")
-            .replace("= -", "= \u2212"))
-
-
-def shock_size_styles(results: dict) -> tuple[dict, dict]:
-    """Colors by shock size, solid for the long shock and dashed for the short."""
-    size_colors = {-4.9: "#d62728", -4.0: "#9467bd", -3.0: "#17becf"}
-    colors, styles = {}, {}
-    for name, (sc, _) in results.items():
-        colors[name] = size_colors.get(sc.params.shock_size, "#333333")
-        styles[name] = "-" if sc.shock_periods == (1, 5) else "--"
-    return colors, styles
+    """Run name as shown in a legend, with Greek letters."""
+    return name.replace("rho", r"$\rho$")
 
 # The long-shock runs with a ZLB spiral without limit, so the main figure is
 # drawn on a fixed scale and those lines run off the bottom of each panel.
@@ -47,12 +36,11 @@ PANELS = [
 ]
 
 
-def time_paths(results: dict, path: str, zoom: bool = True,
-               colors: dict = COLORS, styles: dict = STYLES) -> None:
+def time_paths(results: dict, path: str, zoom: bool = True) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True)
     for ax, (var, title) in zip(axes.flat, PANELS):
         for name, (sc, df) in results.items():
-            color, style = colors[name], styles.get(name, "-")
+            color, style = COLORS[name], STYLES.get(name, "-")
             ax.plot(df["period"], df[var], style, color=color, label=legend_label(name), lw=1.8)
             if var == "i" and name != "Baseline":
                 # Dotted: the rate the Taylor rule prescribes (i*). Where it

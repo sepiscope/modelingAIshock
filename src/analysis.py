@@ -46,24 +46,18 @@ def summary_table(results: dict) -> pd.DataFrame:
 def falsification_checks(results: dict) -> list[tuple[str, bool, str]]:
     """Each check returns (description, theory confirmed?, detail)."""
     checks = []
+    short_sc, short = results["Short shock"]
+    long_sc, long_ = results["Long shock"]
 
-    # Condition 1a: at each shock size, the long shock has a larger cumulative
-    # output loss and a lower inflation trough than the short shock.
-    pairs = [("Short shock", "Long shock")] + [
-        (f"Short, eps = {size:.1f}", f"Long, eps = {size:.1f}") for size in (-4.0, -3.0)
-    ]
-    for short_name, long_name in pairs:
-        if short_name not in results or long_name not in results:
-            continue
-        short, long_ = results[short_name][1], results[long_name][1]
-        loss_s = -short["gap"].clip(upper=0).sum()
-        loss_l = -long_["gap"].clip(upper=0).sum()
-        trough_s, trough_l = short["pi"].min(), long_["pi"].min()
-        checks.append((
-            f"{long_name} vs {short_name}: larger cumulative output loss and lower inflation trough",
-            bool(loss_l > loss_s and trough_l < trough_s),
-            f"loss {loss_l:.2f} vs {loss_s:.2f}; trough {trough_l:.2f} vs {trough_s:.2f}",
-        ))
+    # Condition 1a: long shock has a larger cumulative output loss and a lower trough.
+    loss_s = -short["gap"].clip(upper=0).sum()
+    loss_l = -long_["gap"].clip(upper=0).sum()
+    trough_s, trough_l = short["pi"].min(), long_["pi"].min()
+    checks.append((
+        "Long shock: larger cumulative output loss and lower inflation trough than short",
+        bool(loss_l > loss_s and trough_l < trough_s),
+        f"loss {loss_l:.2f} vs {loss_s:.2f}; trough {trough_l:.2f} vs {trough_s:.2f}",
+    ))
 
     for name, (sc, df) in results.items():
         if sc.shock_end is None:

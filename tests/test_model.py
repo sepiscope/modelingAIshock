@@ -69,16 +69,3 @@ def test_zlb_regime_is_used_only_when_taylor_rate_is_negative():
 
 def test_raising_rho_changes_steady_state_rate():
     assert with_changes(rho=2.0).i_steady == pytest.approx(4.0)
-
-
-@pytest.mark.parametrize("offset, should_spiral", [(0.05, False), (-0.05, True)])
-def test_threshold_separates_recovery_from_spiral(offset, should_spiral):
-    from src.scenarios import Scenario
-    from src.threshold import threshold_shock
-
-    sc = next(s for s in SCENARIOS if s.name == "Long shock")
-    eps = threshold_shock(sc) + offset
-    # Run long enough for a near-threshold path to show which way it goes.
-    p = with_changes(shock_size=eps, periods=200)
-    df = simulate(p, Scenario("t", p, sc.shock_periods).eps_path())
-    assert (df["pi"].iloc[-1] < -p.rho) == should_spiral

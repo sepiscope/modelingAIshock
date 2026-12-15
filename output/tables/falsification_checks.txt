@@ -1,11 +1,5 @@
-[AGREES] Long shock vs Short shock: larger cumulative output loss and lower inflation trough -- loss 11830.95 vs 6.02; trough -2955.74 vs 0.49
-[AGREES] Long, eps = -4.0 vs Short, eps = -4.0: larger cumulative output loss and lower inflation trough -- loss 1222.27 vs 4.73; trough -303.57 vs 0.82
-[AGREES] Long, eps = -3.0 vs Short, eps = -3.0: larger cumulative output loss and lower inflation trough -- loss 8.23 vs 3.55; trough -0.06 vs 1.11
+[AGREES] Long shock: larger cumulative output loss and lower inflation trough than short -- loss 11830.95 vs 6.02; trough -2955.74 vs 0.49
 [AGREES] Short shock: output above natural level right after the shock (pi > -rho) -- period 3: gap 0.46, pi 0.61
 [AGREES] Long shock: at the ZLB after the shock, recovery iff pi > -rho -- 25 post-shock ZLB periods checked
 [AGREES] Long, rho = 2.0: at the ZLB after the shock, recovery iff pi > -rho -- 25 post-shock ZLB periods checked
 [AGREES] Long, no ZLB: output above natural level right after the shock (pi > -rho) -- period 6: gap 0.99, pi -0.98
-[AGREES] Short, eps = -4.0: output above natural level right after the shock (pi > -rho) -- period 3: gap 0.36, pi 0.91
-[AGREES] Long, eps = -4.0: at the ZLB after the shock, recovery iff pi > -rho -- 25 post-shock ZLB periods checked
-[AGREES] Short, eps = -3.0: output above natural level right after the shock (pi > -rho) -- period 3: gap 0.27, pi 1.18
-[AGREES] Long, eps = -3.0: output above natural level right after the shock (pi > -rho) -- period 6: gap 0.63, pi 0.10
