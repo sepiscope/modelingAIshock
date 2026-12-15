@@ -79,8 +79,8 @@ def dad_das_path(results: dict, path: str, names=("Short shock", "Long shock"),
     p = results[names[0]][0].params
     ax.axvline(p.y_bar, color="black", lw=0.6)
     # Label the vertical line near the bottom (y in axes fractions).
-    ax.text(p.y_bar, 0.02, rf" $\bar{{Y}} = {p.y_bar:g}$",
-            transform=ax.get_xaxis_transform(), fontsize=8)
+    ax.text(p.y_bar, 0.02, rf"$\bar{{Y}} = {p.y_bar:g}$ ",
+            transform=ax.get_xaxis_transform(), fontsize=8, ha="right")
     if zoom:
         # At full scale pi* = 2 and -rho = -1.4 are indistinguishable from 0,
         # so these two lines are drawn on the fixed-scale version only.
