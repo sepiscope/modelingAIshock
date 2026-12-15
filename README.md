@@ -78,7 +78,7 @@ modelingAIshock/
 │   └── plots.py         # Figures 1 and 2
 ├── tests/test_model.py  # checks every period against all six equations
 └── output/
-    ├── figures/         # fig1_time_paths(.png, _full_scale.png), fig2_dad_das_path.png
+    ├── figures/         # fig1_time_paths(.png, _full_scale.png), fig2_dad_das_path(.png, _full_scale.png)
     └── tables/          # summary.csv, falsification_checks.txt, one path_*.csv per run
 ```
 

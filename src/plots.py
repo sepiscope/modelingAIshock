@@ -65,28 +65,36 @@ def time_paths(results: dict, path: str, zoom: bool = True) -> None:
 LABEL_THROUGH = {"Short shock": 3, "Long shock": 8}
 
 
-def dad_das_path(results: dict, path: str, names=("Short shock", "Long shock")) -> None:
+def dad_das_path(results: dict, path: str, names=("Short shock", "Long shock"),
+                 zoom: bool = True) -> None:
     fig, ax = plt.subplots(figsize=(8, 6))
     for name in names:
         sc, df = results[name]
         ax.plot(df["Y"], df["pi"], "-o", color=COLORS[name], label=legend_label(name), ms=4, lw=1.2)
-        for _, row in df[df["period"] <= LABEL_THROUGH.get(name, 8)].iterrows():
-            ax.annotate(str(int(row["period"])), (row["Y"], row["pi"]),
-                        textcoords="offset points", xytext=(4, 4), fontsize=7,
-                        color=COLORS[name])
+        if zoom:  # at full scale the early points sit on top of each other
+            for _, row in df[df["period"] <= LABEL_THROUGH.get(name, 8)].iterrows():
+                ax.annotate(str(int(row["period"])), (row["Y"], row["pi"]),
+                            textcoords="offset points", xytext=(4, 4), fontsize=7,
+                            color=COLORS[name])
     p = results[names[0]][0].params
     ax.axvline(p.y_bar, color="black", lw=0.6)
-    ax.axhline(p.pi_target, color="black", lw=0.6, ls="--")
-    ax.axhline(-p.rho, color="purple", lw=0.8, ls=":")
-    ax.text(p.y_bar - 7.8, -p.rho + 0.15, rf"$\pi = -\rho$ (−{p.rho:g})",
-            fontsize=8, color="purple")
-    ax.text(p.y_bar - 7.8, p.pi_target + 0.15, rf"$\pi^* = {p.pi_target:g}$", fontsize=8)
-    ax.text(p.y_bar + 0.1, -7.7, rf"$\bar{{Y}} = {p.y_bar:g}$", fontsize=8)
-    ax.set_xlim(p.y_bar - 8, p.y_bar + 2)
-    ax.set_ylim(-8, 3)
+    # Label the vertical line near the bottom (y in axes fractions).
+    ax.text(p.y_bar, 0.02, rf" $\bar{{Y}} = {p.y_bar:g}$",
+            transform=ax.get_xaxis_transform(), fontsize=8)
+    if zoom:
+        # At full scale pi* = 2 and -rho = -1.4 are indistinguishable from 0,
+        # so these two lines are drawn on the fixed-scale version only.
+        ax.axhline(p.pi_target, color="black", lw=0.6, ls="--")
+        ax.axhline(-p.rho, color="purple", lw=0.8, ls=":")
+        ax.text(p.y_bar - 7.8, p.pi_target + 0.1, rf"$\pi^* = {p.pi_target:g}$", fontsize=8)
+        ax.text(p.y_bar - 7.8, -p.rho + 0.1, r"$\pi = -\rho$" + f" (\u2212{p.rho:g})",
+                fontsize=8, color="purple")
+    if zoom:
+        ax.set_xlim(p.y_bar - 8, p.y_bar + 2)
+        ax.set_ylim(-8, 3)
     ax.set_xlabel("Output Y (natural level = 100)")
     ax.set_ylabel("Inflation (% per year)")
-    ax.legend()
+    ax.legend(loc="center right" if zoom else "upper left")
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(path, dpi=150)

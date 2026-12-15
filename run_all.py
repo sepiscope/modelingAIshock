@@ -27,6 +27,7 @@ def main() -> None:
     time_paths(results, OUT / "figures" / "fig1_time_paths.png", zoom=True)
     time_paths(results, OUT / "figures" / "fig1_time_paths_full_scale.png", zoom=False)
     dad_das_path(results, OUT / "figures" / "fig2_dad_das_path.png")
+    dad_das_path(results, OUT / "figures" / "fig2_dad_das_path_full_scale.png", zoom=False)
 
     print("Table. Run summary\n")
     print(table.round(2).to_string(index=False))
