@@ -55,6 +55,7 @@ The model solves each period for output Y, inflation π, the real rate r, the no
 | Sensitivity: ρ = 2.0 | Long shock with Mankiw's textbook ρ |
 | Sensitivity: no ZLB | Long shock with iₜ = i\*ₜ (rate may go negative) |
 | Sensitivity: shock size | Short and long shocks rerun with ε = −4.0 and ε = −3.0 |
+| Threshold search | For shocks lasting 1–5 periods, the smallest ε at which the economy spirals (`src/threshold.py`) |
 
 All other parameters and exogenous variables are identical across runs.
 
@@ -76,11 +77,12 @@ modelingAIshock/
 │   ├── model.py         # one-period solver (both regimes) and simulation
 │   ├── scenarios.py     # baseline, short, long, and sensitivity runs
 │   ├── analysis.py      # run-summary table and falsification checks
+│   ├── threshold.py     # largest shock rate cuts alone can absorb
 │   └── plots.py         # Figures 1 and 2
 ├── tests/test_model.py  # checks every period against all six equations
 └── output/
     ├── figures/         # fig1_time_paths(.png, _full_scale.png), fig2_dad_das_path(.png, _full_scale.png), fig3_shock_size_time_paths.png
-    └── tables/          # summary.csv, falsification_checks.txt, one path_*.csv per run
+    └── tables/          # summary.csv, falsification_checks.txt, threshold_shock.csv, one path_*.csv per run
 ```
 
 ## How the model is solved

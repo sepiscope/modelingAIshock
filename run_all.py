@@ -2,10 +2,13 @@
 
 from pathlib import Path
 
+import pandas as pd
+
 from src.analysis import falsification_checks, summary_table
 from src.model import simulate
 from src.plots import dad_das_path, shock_size_styles, time_paths
 from src.scenarios import SCENARIOS, SHOCK_SIZE_SCENARIOS
+from src.threshold import threshold_table
 
 OUT = Path(__file__).parent / "output"
 
@@ -47,6 +50,12 @@ def main() -> None:
         print(line)
         lines.append(line)
     (OUT / "tables" / "falsification_checks.txt").write_text("\n".join(lines) + "\n")
+    # Largest shock rate cuts alone can absorb, by shock length (ZLB on).
+    thresholds = pd.DataFrame(threshold_table())
+    thresholds.round(3).to_csv(OUT / "tables" / "threshold_shock.csv", index=False)
+    print("\nThreshold shock: any eps more negative than this spirals\n")
+    print(thresholds.round(3).to_string(index=False))
+
     print(f"\nWrote figures and tables to {OUT}")
 
 
