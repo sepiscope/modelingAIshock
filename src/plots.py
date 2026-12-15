@@ -78,7 +78,7 @@ def dad_das_path(results: dict, path: str, names=("Short shock", "Long shock")) 
     ax.axvline(p.y_bar, color="black", lw=0.6)
     ax.axhline(p.pi_target, color="black", lw=0.6, ls="--")
     ax.axhline(-p.rho, color="purple", lw=0.8, ls=":")
-    ax.text(p.y_bar - 7.8, -p.rho + 0.15, rf"$\pi = -\rho$ ({-p.rho:g})",
+    ax.text(p.y_bar - 7.8, -p.rho + 0.15, rf"$\pi = -\rho$ (−{p.rho:g})",
             fontsize=8, color="purple")
     ax.text(p.y_bar - 7.8, p.pi_target + 0.15, rf"$\pi^* = {p.pi_target:g}$", fontsize=8)
     ax.text(p.y_bar + 0.1, -7.7, rf"$\bar{{Y}} = {p.y_bar:g}$", fontsize=8)
