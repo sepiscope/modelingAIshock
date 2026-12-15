@@ -4,3 +4,7 @@ Short shock,6.02,-3.02,0.49,1,no,not by period 30
 Long shock,11830.95,-2954.34,-2955.74,29,yes (period 4),not by period 30
 "Long, rho = 2.0",3575.5,-889.87,-891.87,28,yes (period 5),not by period 30
 "Long, no ZLB",12.93,-3.02,-1.23,0,no,not by period 30
+"Short, eps = -4.0",4.73,-2.46,0.82,0,no,not by period 30
+"Long, eps = -4.0",1222.27,-302.17,-303.57,28,yes (period 5),not by period 30
+"Short, eps = -3.0",3.55,-1.85,1.11,0,no,30
+"Long, eps = -3.0",8.23,-1.85,-0.06,1,no,not by period 30

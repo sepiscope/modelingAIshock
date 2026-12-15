@@ -4,8 +4,8 @@ from pathlib import Path
 
 from src.analysis import falsification_checks, summary_table
 from src.model import simulate
-from src.plots import dad_das_path, time_paths
-from src.scenarios import SCENARIOS
+from src.plots import dad_das_path, shock_size_styles, time_paths
+from src.scenarios import SCENARIOS, SHOCK_SIZE_SCENARIOS
 
 OUT = Path(__file__).parent / "output"
 
@@ -15,7 +15,7 @@ def main() -> None:
     (OUT / "tables").mkdir(parents=True, exist_ok=True)
 
     results = {}
-    for sc in SCENARIOS:
+    for sc in SCENARIOS + SHOCK_SIZE_SCENARIOS:
         df = simulate(sc.params, sc.eps_path(), zlb=sc.zlb)
         results[sc.name] = (sc, df)
         slug = sc.name.lower().replace(",", "").replace(" = ", "").replace(" ", "_").replace(".", "")
@@ -24,8 +24,17 @@ def main() -> None:
     table = summary_table(results)
     table.round(2).to_csv(OUT / "tables" / "summary.csv", index=False)
 
-    time_paths(results, OUT / "figures" / "fig1_time_paths.png", zoom=True)
-    time_paths(results, OUT / "figures" / "fig1_time_paths_full_scale.png", zoom=False)
+    main_runs = {sc.name: results[sc.name] for sc in SCENARIOS}
+    time_paths(main_runs, OUT / "figures" / "fig1_time_paths.png", zoom=True)
+    time_paths(main_runs, OUT / "figures" / "fig1_time_paths_full_scale.png", zoom=False)
+
+    # Shock-size comparison: the main short and long runs (eps = -4.9) next to
+    # the same runs with eps = -4.0 and -3.0.
+    size_runs = {"Short, eps = -4.9": results["Short shock"], "Long, eps = -4.9": results["Long shock"]}
+    size_runs.update({sc.name: results[sc.name] for sc in SHOCK_SIZE_SCENARIOS})
+    colors, styles = shock_size_styles(size_runs)
+    time_paths(size_runs, OUT / "figures" / "fig3_shock_size_time_paths.png", zoom=True,
+               colors=colors, styles=styles)
     dad_das_path(results, OUT / "figures" / "fig2_dad_das_path.png")
     dad_das_path(results, OUT / "figures" / "fig2_dad_das_path_full_scale.png", zoom=False)
 
