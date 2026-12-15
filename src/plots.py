@@ -53,7 +53,7 @@ def time_paths(results: dict, path: str, zoom: bool = True) -> None:
                     transform=axes[1, 0].transAxes, fontsize=8)
     note = (" (fixed scale: long-shock runs with a ZLB fall off the bottom; "
             "see full-scale version)") if zoom else " (full scale)"
-    fig.suptitle("Figure 1. Time paths after an AI investment shock" + note, fontsize=11)
+    fig.suptitle("Time paths after an AI investment shock" + note, fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -82,7 +82,7 @@ def dad_das_path(results: dict, path: str, names=("Short shock", "Long shock")) 
     ax.set_ylim(-8, 3)
     ax.set_xlabel("Output Y (natural level = 100)")
     ax.set_ylabel("Inflation (%)")
-    ax.set_title("Figure 2. DAD-DAS equilibrium path, period by period\n"
+    ax.set_title("DAD-DAS equilibrium path, period by period\n"
                  "(numbers are periods; the long shock continues off the bottom-left)",
                  fontsize=11)
     ax.legend()
