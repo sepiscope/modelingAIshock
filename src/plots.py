@@ -53,7 +53,7 @@ def time_paths(results: dict, path: str, zoom: bool = True) -> None:
             ax.set_ylim(*ZOOM_LIMITS[var])
     for ax in axes[1]:
         ax.set_xlabel("Period")
-    axes[0, 0].legend(fontsize=8, loc="lower right")
+    axes[0, 0].legend(fontsize=8, loc="lower right" if zoom else "lower left")
     axes[1, 0].text(0.02, 0.04, "dotted lines: Taylor-rule prescribed rate i*",
                     transform=axes[1, 0].transAxes, fontsize=8)
     fig.tight_layout()
